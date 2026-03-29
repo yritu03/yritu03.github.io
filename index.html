@@ -1,0 +1,650 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Ritu Yadav — Data Analytics Professional</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#0B1929;--navy2:#162638;--gold:#BF9B5A;--gold2:#D4B47A;--cream:#F6F2EB;--white:#FFFFFF;--muted:#8A8F9A;--border:rgba(191,155,90,0.2);--text:#1E2D3D;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--text);font-weight:300;overflow-x:hidden;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(11,25,41,0.97);display:flex;align-items:center;justify-content:space-between;padding:0 4rem;height:60px;border-bottom:1px solid var(--border);}
+.nav-logo{font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:1.15rem;letter-spacing:.06em;text-decoration:none;}
+.nav-links{display:flex;gap:1.8rem;list-style:none;}
+.nav-links a{color:rgba(255,255,255,.6);text-decoration:none;font-size:.72rem;font-weight:400;letter-spacing:.1em;text-transform:uppercase;transition:color .2s;}
+.nav-links a:hover{color:var(--gold);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;}
+.hamburger span{display:block;width:22px;height:1.5px;background:rgba(255,255,255,.7);}
+
+.hero{min-height:100vh;background:var(--navy);display:grid;grid-template-columns:1fr 1fr;align-items:center;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 55% 65% at 75% 50%,rgba(191,155,90,.07) 0%,transparent 70%),radial-gradient(ellipse 35% 35% at 10% 85%,rgba(191,155,90,.05) 0%,transparent 60%);}
+.grid-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(191,155,90,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(191,155,90,.03) 1px,transparent 1px);background-size:55px 55px;}
+.hero-left{padding:8rem 4rem 4rem 6rem;position:relative;z-index:1;}
+.hero-eyebrow{font-size:.72rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:12px;margin-bottom:1.4rem;animation:fadeUp .6s ease both;}
+.hero-eyebrow::before{content:'';display:block;width:32px;height:1px;background:var(--gold);}
+.hero-name{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,5vw,4.8rem);font-weight:700;color:#fff;line-height:1.05;margin-bottom:.8rem;animation:fadeUp .6s .1s ease both;}
+.hero-name span{color:var(--gold);}
+.hero-tagline{font-size:.88rem;color:rgba(255,255,255,.42);margin-bottom:1.8rem;letter-spacing:.04em;animation:fadeUp .6s .2s ease both;}
+.hero-bio{font-size:.95rem;color:rgba(255,255,255,.6);line-height:1.85;max-width:460px;margin-bottom:2.2rem;animation:fadeUp .6s .3s ease both;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;animation:fadeUp .6s .4s ease both;}
+.btn-gold{background:var(--gold);color:var(--navy);padding:.7rem 1.6rem;border:none;border-radius:1px;font-family:'Jost',sans-serif;font-size:.78rem;font-weight:500;letter-spacing:.09em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:background .2s,transform .15s;display:inline-block;}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-1px);}
+.btn-ghost{background:transparent;color:rgba(255,255,255,.65);padding:.7rem 1.6rem;border:1px solid rgba(255,255,255,.2);border-radius:1px;font-family:'Jost',sans-serif;font-size:.78rem;font-weight:400;letter-spacing:.09em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:all .2s;display:inline-block;}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold);}
+.hero-right{display:flex;align-items:center;justify-content:center;padding:8rem 5rem 4rem 2rem;position:relative;z-index:1;animation:fadeUp .8s .2s ease both;}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);}
+.stat-cell{background:var(--navy2);padding:2.2rem;text-align:center;}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:2.6rem;color:var(--gold);font-weight:600;line-height:1;margin-bottom:.45rem;}
+.stat-lbl{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);}
+
+.sec{padding:5.5rem 6rem;}
+.sec-head{display:flex;align-items:center;gap:1.2rem;margin-bottom:3rem;}
+.sec-label{font-size:.7rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);white-space:nowrap;}
+.sec-line{flex:1;height:1px;background:rgba(30,45,61,.13);}
+.sec-line-light{flex:1;height:1px;background:rgba(255,255,255,.1);}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.7rem,2.8vw,2.3rem);font-weight:600;line-height:1.2;}
+
+/* TABS */
+.tab-bar{display:flex;gap:0;margin-bottom:2.5rem;border-bottom:1px solid rgba(30,45,61,.12);flex-wrap:wrap;}
+.tab-btn{background:none;border:none;cursor:pointer;font-family:'Jost',sans-serif;font-size:.78rem;font-weight:400;letter-spacing:.06em;color:var(--muted);padding:.75rem 1.4rem;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap;}
+.tab-btn.active{color:var(--gold);border-bottom-color:var(--gold);}
+.tab-btn:hover{color:var(--text);}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+
+/* ABOUT */
+#about{background:var(--white);}
+.about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:4rem;align-items:start;}
+.about-text p{font-size:.97rem;line-height:1.88;color:#444;margin-bottom:1.1rem;}
+.highlights{display:flex;flex-direction:column;gap:.9rem;}
+.hl-card{border-left:3px solid var(--gold);padding:1rem 1.4rem;background:var(--cream);}
+.hl-card strong{display:block;font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem;font-weight:500;}
+.hl-card span{font-size:.9rem;color:var(--text);}
+.s-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.3rem;}
+.s-chip{padding:.3rem .8rem;font-size:.72rem;border:1px solid rgba(191,155,90,.25);color:rgba(191,155,90,.8);border-radius:1px;}
+
+/* SKILLS */
+#skills{background:var(--cream);}
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;}
+.skill-group h3{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;color:var(--text);margin-bottom:1.2rem;padding-bottom:.65rem;border-bottom:1px solid rgba(30,45,61,.1);}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;}
+.tag{padding:.4rem .9rem;font-size:.78rem;border:1px solid rgba(30,45,61,.16);color:var(--text);background:var(--white);border-radius:1px;transition:all .2s;cursor:default;}
+.tag:hover{border-color:var(--gold);background:rgba(191,155,90,.05);}
+.tag.cert{border-color:var(--gold);color:var(--gold);background:rgba(191,155,90,.06);}
+
+/* EXPERIENCE */
+#experience{background:var(--navy);}
+#experience .sec-title{color:#fff;}
+.exp-list{display:flex;flex-direction:column;}
+.exp-item{display:grid;grid-template-columns:200px 1fr;gap:3rem;padding:2.2rem 0;border-bottom:1px solid rgba(255,255,255,.07);}
+.exp-item:last-child{border-bottom:none;}
+.exp-meta{padding-top:.2rem;}
+.exp-role{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:.4rem;}
+.exp-company{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;color:#fff;margin-bottom:.25rem;line-height:1.3;}
+.exp-period{font-size:.75rem;color:rgba(255,255,255,.3);}
+.exp-location{font-size:.73rem;color:rgba(255,255,255,.22);margin-top:.12rem;}
+.exp-body p{font-size:.9rem;color:rgba(255,255,255,.58);line-height:1.82;margin-bottom:.8rem;}
+.exp-body ul{padding-left:1.1rem;margin-bottom:.9rem;}
+.exp-body ul li{font-size:.88rem;color:rgba(255,255,255,.55);line-height:1.78;margin-bottom:.35rem;}
+.exp-tags{display:flex;flex-wrap:wrap;gap:.45rem;}
+.exp-tag{font-size:.7rem;padding:.25rem .75rem;border:1px solid rgba(191,155,90,.28);color:rgba(191,155,90,.75);border-radius:1px;}
+
+/* EDUCATION */
+#education{background:var(--white);}
+.edu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.edu-card{border:1px solid rgba(30,45,61,.1);padding:2rem;position:relative;overflow:hidden;transition:border-color .2s;}
+.edu-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold);}
+.edu-card:hover{border-color:rgba(191,155,90,.4);}
+.edu-icon{font-size:1.6rem;margin-bottom:1rem;opacity:.65;}
+.edu-degree{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:600;color:var(--text);margin-bottom:.4rem;line-height:1.35;}
+.edu-school{font-size:.8rem;color:var(--muted);margin-bottom:.5rem;line-height:1.4;}
+.edu-field{font-size:.78rem;color:var(--gold);font-weight:500;}
+.edu-note{font-size:.74rem;color:rgba(30,45,61,.42);margin-top:.4rem;line-height:1.4;}
+
+/* PROJECTS */
+#projects{background:var(--cream);}
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;}
+.proj-card{background:var(--white);padding:1.8rem;border:1px solid rgba(30,45,61,.08);transition:transform .2s,box-shadow .2s;}
+.proj-card:hover{transform:translateY(-3px);box-shadow:0 10px 36px rgba(30,45,61,.09);}
+.proj-num{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:700;color:rgba(191,155,90,.14);line-height:1;margin-bottom:.4rem;}
+.proj-title{font-size:.95rem;font-weight:500;color:var(--text);margin-bottom:.5rem;line-height:1.35;}
+.proj-assoc{font-size:.72rem;color:var(--muted);margin-bottom:.65rem;}
+.proj-desc{font-size:.84rem;color:var(--muted);line-height:1.72;margin-bottom:1rem;}
+.proj-tags{display:flex;flex-wrap:wrap;gap:.35rem;}
+.proj-tags span{font-size:.68rem;padding:.22rem .6rem;background:rgba(191,155,90,.07);color:var(--gold);border-radius:1px;}
+
+/* CERTIFICATIONS */
+#certifications{background:var(--white);}
+.cert-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;}
+.cert-card{padding:1.3rem 1.5rem;border:1px solid rgba(30,45,61,.1);display:flex;gap:1rem;align-items:flex-start;transition:border-color .2s;}
+.cert-card:hover{border-color:rgba(191,155,90,.35);}
+.cert-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);margin-top:.35rem;flex-shrink:0;}
+.cert-name{font-size:.88rem;font-weight:500;color:var(--text);margin-bottom:.2rem;line-height:1.35;}
+.cert-issuer{font-size:.75rem;color:var(--muted);}
+.cert-date{font-size:.72rem;color:rgba(30,45,61,.35);margin-top:.15rem;}
+
+/* HONORS */
+#honors{background:var(--cream);}
+.honors-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;}
+.honor-card{background:var(--white);padding:1.8rem;border:1px solid rgba(30,45,61,.08);border-top:3px solid var(--gold);}
+.honor-title{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:600;color:var(--text);margin-bottom:.35rem;}
+.honor-org{font-size:.78rem;color:var(--muted);margin-bottom:.5rem;}
+.honor-desc{font-size:.84rem;color:#555;line-height:1.72;}
+
+/* VOLUNTEERING */
+#volunteering{background:var(--white);}
+.vol-list{display:flex;flex-direction:column;gap:1.5rem;}
+.vol-item{display:grid;grid-template-columns:190px 1fr;gap:2.5rem;padding-bottom:1.5rem;border-bottom:1px solid rgba(30,45,61,.08);}
+.vol-item:last-child{border-bottom:none;padding-bottom:0;}
+.vol-role{font-size:.75rem;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem;}
+.vol-org{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:600;color:var(--text);margin-bottom:.2rem;line-height:1.3;}
+.vol-period{font-size:.74rem;color:var(--muted);}
+.vol-desc{font-size:.88rem;color:#555;line-height:1.78;}
+
+/* PUBLICATIONS */
+#publications{background:var(--cream);}
+.pub-list{display:flex;flex-direction:column;gap:1.2rem;}
+.pub-card{background:var(--white);padding:1.6rem;border:1px solid rgba(30,45,61,.08);border-left:3px solid var(--gold);}
+.pub-title{font-size:.97rem;font-weight:500;color:var(--text);margin-bottom:.35rem;line-height:1.35;}
+.pub-venue{font-size:.78rem;color:var(--muted);margin-bottom:.2rem;}
+.pub-isbn{font-size:.72rem;color:rgba(30,45,61,.35);}
+
+/* CONTACT */
+#contact{background:var(--navy);}
+#contact .sec-title{color:#fff;}
+.contact-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:5rem;align-items:start;}
+.contact-text{font-size:.95rem;color:rgba(255,255,255,.5);line-height:1.85;margin-bottom:1.8rem;}
+.contact-links{display:flex;flex-direction:column;gap:.7rem;}
+.contact-links a{font-size:.88rem;color:rgba(255,255,255,.45);text-decoration:none;display:flex;align-items:center;gap:.75rem;transition:color .2s;}
+.contact-links a:hover{color:var(--gold);}
+.contact-links a::before{content:'→';color:var(--gold);font-size:.72rem;}
+.form-row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;}
+.fg{display:flex;flex-direction:column;gap:.4rem;margin-bottom:1rem;}
+.fg label{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35);}
+.fg input,.fg textarea{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#fff;padding:.8rem 1rem;font-family:'Jost',sans-serif;font-size:.9rem;font-weight:300;outline:none;transition:border-color .2s;resize:vertical;border-radius:0;}
+.fg input::placeholder,.fg textarea::placeholder{color:rgba(255,255,255,.2);}
+.fg input:focus,.fg textarea:focus{border-color:var(--gold);}
+
+footer{background:#060E18;padding:1.8rem 6rem;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(191,155,90,.12);}
+.f-logo{font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:1rem;letter-spacing:.06em;}
+.f-copy{font-size:.75rem;color:rgba(255,255,255,.2);letter-spacing:.04em;}
+
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease;}
+.reveal.visible{opacity:1;transform:none;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+
+@media(max-width:960px){
+  nav{padding:0 1.5rem;}
+  .nav-links{display:none;flex-direction:column;position:absolute;top:60px;left:0;right:0;background:rgba(11,25,41,.98);padding:1rem 2rem 1.5rem;gap:1rem;border-bottom:1px solid var(--border);}
+  .nav-links.open{display:flex;}
+  .hamburger{display:flex;}
+  .hero{grid-template-columns:1fr;}
+  .hero-left{padding:7rem 2rem 2rem;}
+  .hero-right{padding:2rem;}
+  .sec{padding:4rem 2rem;}
+  .about-grid,.contact-grid,.skills-grid{grid-template-columns:1fr;gap:2rem;}
+  .edu-grid,.proj-grid,.honors-grid{grid-template-columns:1fr;}
+  .cert-grid{grid-template-columns:1fr;}
+  .exp-item,.vol-item{grid-template-columns:1fr;gap:.8rem;}
+  footer{flex-direction:column;gap:.5rem;padding:1.5rem 2rem;}
+  .form-row2{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Ritu Yadav</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#honors">Honors</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div><div class="grid-lines"></div>
+  <div class="hero-left">
+    <div class="hero-eyebrow">Data Analytics · Business Intelligence · Machine Learning</div>
+    <h1 class="hero-name">Ritu<br/><span>Yadav</span></h1>
+    <p class="hero-tagline">Data Analyst &nbsp;·&nbsp; Data Scientist &nbsp;·&nbsp; Business Analyst &nbsp;·&nbsp; Data Engineer</p>
+    <p class="hero-bio">Results-driven analytics professional with dual master's degrees, 9 Google Cloud ML certifications, and hands-on experience turning complex datasets into strategic business decisions. Beta Gamma Sigma honor society member.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-gold">Get In Touch</a>
+      <a href="#experience" class="btn-ghost">View Experience</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-grid">
+      <div class="stat-cell"><div class="stat-num">3.95</div><div class="stat-lbl">GPA · LTU</div></div>
+      <div class="stat-cell"><div class="stat-num">5+</div><div class="stat-lbl">Years Exp.</div></div>
+      <div class="stat-cell"><div class="stat-num">17</div><div class="stat-lbl">Certifications</div></div>
+      <div class="stat-cell"><div class="stat-num">2</div><div class="stat-lbl">Publications</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="sec" id="about">
+  <div class="sec-head reveal"><span class="sec-label">01 — About</span><div class="sec-line"></div></div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <h2 class="sec-title" style="margin-bottom:1.4rem;">Turning Data Into<br/>Strategic Decisions</h2>
+      <p>I am a dedicated analytics professional with a Master's in Business Data Analytics from Lawrence Technological University and a background spanning information technology, machine learning, and business strategy. I bring a proven track record of driving insights and implementing strategic solutions that optimize organizational performance.</p>
+      <p>My experience includes a Graduate Research Assistant role at LTU exploring the correlation between student well-being and academic performance using advanced statistical models, a Business Analyst role at Kotak Life Insurance reducing error rates by 15%, and a Data Analytics Internship at ProLab India leveraging R, JMP Pro, Alteryx, and Tableau.</p>
+      <p>I am passionate about harnessing the power of data to drive innovation and contribute meaningfully to organizational success.</p>
+    </div>
+    <div class="highlights reveal">
+      <div class="hl-card"><strong>Location</strong><span>Farmington, Michigan, United States</span></div>
+      <div class="hl-card"><strong>Current Role</strong><span>Business Operations Analyst · Stillman Law Office (Jul 2024 – Present)</span></div>
+      <div class="hl-card"><strong>Honor Society</strong><span>Beta Gamma Sigma — AACSB International Business Honor Society · Apr 2024</span></div>
+      <div class="hl-card"><strong>Top Skills</strong><span>R · Python · SQL · Tableau · Power BI</span></div>
+      <div class="hl-card"><strong>Services Offered</strong>
+        <div class="s-chips">
+          <span class="s-chip">Data Reporting</span><span class="s-chip">Business Analytics</span>
+          <span class="s-chip">Market Research</span><span class="s-chip">Financial Analysis</span>
+          <span class="s-chip">Project Management</span><span class="s-chip">Database Development</span>
+          <span class="s-chip">Technical Support</span><span class="s-chip">Marketing Strategy</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="sec" id="skills">
+  <div class="sec-head reveal"><span class="sec-label">02 — Skills</span><div class="sec-line"></div></div>
+  <div class="skills-grid">
+    <div class="skill-group reveal">
+      <h3>Technical Skills</h3>
+      <div class="tags">
+        <span class="tag cert">Python ✓ Certified</span><span class="tag cert">SQL ✓ Certified</span>
+        <span class="tag">Power BI</span><span class="tag">Tableau</span>
+        <span class="tag">R Programming</span><span class="tag">Alteryx</span>
+        <span class="tag">JMP Pro</span><span class="tag">TensorFlow</span>
+        <span class="tag">Machine Learning</span><span class="tag">NLP / Text Mining</span>
+        <span class="tag">ETL Processes</span><span class="tag">Data Visualization</span>
+        <span class="tag">Time Series (ARIMA)</span><span class="tag">Predictive Modeling</span>
+        <span class="tag">Statistical Analysis</span><span class="tag">Google Cloud ML</span>
+        <span class="tag">Android Development</span><span class="tag">Tally 9.0</span>
+        <span class="tag">Microsoft Dynamics CRM</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <h3>Professional Skills</h3>
+      <div class="tags">
+        <span class="tag">Social Media Analytics</span><span class="tag">Business Analysis</span>
+        <span class="tag">Strategic Decision-Making</span><span class="tag">Project Management</span>
+        <span class="tag">Market Research</span><span class="tag">Financial Analysis</span>
+        <span class="tag">Financial Reporting</span><span class="tag">Competitive Analysis</span>
+        <span class="tag">Communication &amp; Presentation</span><span class="tag">Problem-Solving</span>
+        <span class="tag">Research Skills</span><span class="tag">Database Development</span>
+        <span class="tag">Marketing Strategy</span><span class="tag">Requirement Specifications</span>
+        <span class="tag">Dashboard Building</span><span class="tag">Multitasking</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="sec" id="experience">
+  <div class="sec-head reveal"><span class="sec-label">03 — Experience</span><div class="sec-line-light"></div></div>
+  <div class="exp-list">
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-role">Business Operations Analyst</div>
+        <div class="exp-company">Stillman Law Office</div>
+        <div class="exp-period">Jul 2024 – Present · 1 yr 9 mos</div>
+        <div class="exp-location">On-site · MI, MD, DE, DC, MA, NH, CT, VA &amp; OH</div>
+      </div>
+      <div class="exp-body">
+        <p>Supporting multi-state law firm operations through data-driven process improvements, operational reporting, and business analytics to enhance performance and decision-making across offices.</p>
+        <div class="exp-tags"><span class="exp-tag">Business Operations</span><span class="exp-tag">Data Reporting</span><span class="exp-tag">Process Improvement</span></div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-role">Research Assistant</div>
+        <div class="exp-company">Lawrence Technological University</div>
+        <div class="exp-period">Sep 2022 – May 2023 · 9 mos</div>
+        <div class="exp-location">Southfield, Michigan · Hybrid</div>
+      </div>
+      <div class="exp-body">
+        <ul>
+          <li>Researched the relationship between well-being attributes and student GPA; conducted a separate labor market analysis during the Covid-19 pandemic.</li>
+          <li>Analyzed data sourced from LinkedIn, Facebook groups, and industry datasets.</li>
+          <li>Applied Pearson correlation, confirmatory factor analysis, and mediation path analysis to surface key patterns.</li>
+          <li>Presented findings to college groups on Research Day.</li>
+        </ul>
+        <div class="exp-tags"><span class="exp-tag">Statistical Modeling</span><span class="exp-tag">Pearson Correlation</span><span class="exp-tag">Factor Analysis</span><span class="exp-tag">Data Visualization</span></div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-role">Business Analyst</div>
+        <div class="exp-company">Kotak Life Insurance</div>
+        <div class="exp-period">Jan 2022 – Jun 2022 · 6 mos</div>
+        <div class="exp-location">Goregaon, Maharashtra, India · Full-time</div>
+      </div>
+      <div class="exp-body">
+        <ul>
+          <li>Assigned to Epic, Rapid Issuance, CKYC, and Freeze scenario projects; worked across Genie, Epic UAT, Accord, Payconnect, Life Asia, Bug Assist, and Bus Tracker platforms.</li>
+          <li>Reduced application error instances by 15% through systematic testing and QA documentation.</li>
+          <li>Presented SDLC sprint demos to management, QA, and IT teams.</li>
+        </ul>
+        <div class="exp-tags"><span class="exp-tag">QA Testing</span><span class="exp-tag">SDLC</span><span class="exp-tag">Error Reduction 15%</span><span class="exp-tag">Business Analysis</span></div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-role">Data Analytics Intern</div>
+        <div class="exp-company">ProLab India</div>
+        <div class="exp-period">Mar 2021 – Aug 2021 · 6 mos</div>
+        <div class="exp-location">Mumbai, Maharashtra, India</div>
+      </div>
+      <div class="exp-body">
+        <ul>
+          <li>Analyzed customer satisfaction data using sentiment analysis and text mining in R (sentiment, plyr, tm packages).</li>
+          <li>Conducted hypothesis testing using Chi-Square and Decision Tree (Partition) models in JMP Pro.</li>
+          <li>Cleaned and combined data using Alteryx; created Tableau visualizations linking store metrics to customer ratings.</li>
+        </ul>
+        <div class="exp-tags"><span class="exp-tag">R</span><span class="exp-tag">Sentiment Analysis</span><span class="exp-tag">JMP Pro</span><span class="exp-tag">Alteryx</span><span class="exp-tag">Tableau</span></div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-role">Associate Analyst</div>
+        <div class="exp-company">CVG Technocrafts India</div>
+        <div class="exp-period">Sep 2019 – Feb 2021 · 1 yr 6 mos</div>
+        <div class="exp-location">Mumbai, Maharashtra, India · On-site</div>
+      </div>
+      <div class="exp-body">
+        <p>Performed inventory analysis and data analysis to support operational and strategic decision-making across business units.</p>
+        <div class="exp-tags"><span class="exp-tag">Inventory Analysis</span><span class="exp-tag">Data Analysis</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="sec" id="education">
+  <div class="sec-head reveal"><span class="sec-label">04 — Education</span><div class="sec-line"></div></div>
+  <div class="edu-grid">
+    <div class="edu-card reveal">
+      <div class="edu-icon">🎓</div>
+      <div class="edu-degree">M.S. Business Data Analytics</div>
+      <div class="edu-school">Lawrence Technological University, Michigan</div>
+      <div class="edu-field">GPA: 3.95 · Beta Gamma Sigma</div>
+      <div class="edu-note">Statistical Programming · Data-driven Decision Making · 26+ skills</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-icon">🎓</div>
+      <div class="edu-degree">Master of Computer Applications (MCA)</div>
+      <div class="edu-school">Thakur Institute of Management Studies (TIMSCDR)</div>
+      <div class="edu-field">Information Technology</div>
+      <div class="edu-note">Activities: DLLE · IEEE Member · Android Development Committee</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-icon">🎓</div>
+      <div class="edu-degree">Bachelor's in Information Technology</div>
+      <div class="edu-school">University of Mumbai</div>
+      <div class="edu-field">Information Technology Research</div>
+      <div class="edu-note">Activities: IT Research · Microsoft Dynamics CRM · 11+ skills</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="sec" id="projects">
+  <div class="sec-head reveal"><span class="sec-label">05 — Projects</span><div class="sec-line"></div></div>
+  <div class="proj-grid">
+    <div class="proj-card reveal">
+      <div class="proj-num">01</div>
+      <div class="proj-title">Comparative Sentiment Analysis on Twitter with ChatGPT</div>
+      <div class="proj-assoc">Lawrence Technological University · Jan–May 2024</div>
+      <div class="proj-desc">Benchmarked ChatGPT against traditional NLP models on Twitter sentiment classification, evaluating accuracy and performance across political and brand discourse.</div>
+      <div class="proj-tags"><span>NLP</span><span>Machine Learning</span><span>Python</span><span>ChatGPT</span></div>
+    </div>
+    <div class="proj-card reveal">
+      <div class="proj-num">02</div>
+      <div class="proj-title">Predictive Insights: ARIMA Time Series Forecasting</div>
+      <div class="proj-assoc">Lawrence Technological University · Jan–May 2024</div>
+      <div class="proj-desc">Built and validated ARIMA models for time series forecasting, delivering actionable predictions for strategic planning and operational decision-making.</div>
+      <div class="proj-tags"><span>ARIMA</span><span>Time Series</span><span>R</span><span>Forecasting</span></div>
+    </div>
+    <div class="proj-card reveal">
+      <div class="proj-num">03</div>
+      <div class="proj-title">Sentiment Analysis: Political Party Twitter Conversations</div>
+      <div class="proj-assoc">Lawrence Technological University · Jan–Apr 2024</div>
+      <div class="proj-desc">Applied ML-based sentiment analysis and text mining to Twitter data around political conversations, uncovering opinion patterns and audience sentiment trends.</div>
+      <div class="proj-tags"><span>Text Mining</span><span>ML Sentiment</span><span>Python</span><span>NLP</span></div>
+    </div>
+    <div class="proj-card reveal">
+      <div class="proj-num">04</div>
+      <div class="proj-title">Student Well-Being &amp; GPA Correlation Study</div>
+      <div class="proj-assoc">Lawrence Technological University Research · 2022–2023</div>
+      <div class="proj-desc">Investigated relationships between well-being attributes and academic performance using Pearson correlation, confirmatory factor analysis, and mediation path analysis.</div>
+      <div class="proj-tags"><span>Statistical Modeling</span><span>Factor Analysis</span><span>R</span><span>Research</span></div>
+    </div>
+    <div class="proj-card reveal">
+      <div class="proj-num">05</div>
+      <div class="proj-title">Customer Satisfaction Sentiment Analysis</div>
+      <div class="proj-assoc">ProLab India Internship · 2021</div>
+      <div class="proj-desc">Analyzed customer reviews using R (sentiment, tm, plyr) and JMP Pro hypothesis testing to identify satisfaction drivers and support business strategy.</div>
+      <div class="proj-tags"><span>R</span><span>Text Mining</span><span>JMP Pro</span><span>Tableau</span></div>
+    </div>
+    <div class="proj-card reveal">
+      <div class="proj-num">06</div>
+      <div class="proj-title">Covid-19 Labor Market Analysis</div>
+      <div class="proj-assoc">Lawrence Technological University Research · 2022–2023</div>
+      <div class="proj-desc">Analyzed pandemic-era labor market shifts using LinkedIn and industry data, visualizing employment trends with statistical charts and correlation models.</div>
+      <div class="proj-tags"><span>Data Analysis</span><span>Visualization</span><span>LinkedIn Data</span><span>R</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="sec" id="certifications">
+  <div class="sec-head reveal"><span class="sec-label">06 — Licenses &amp; Certifications</span><div class="sec-line"></div></div>
+
+  <div class="tab-bar reveal" id="certTabBar">
+    <button class="tab-btn active" data-tab="ai-ml">AI &amp; Machine Learning</button>
+    <button class="tab-btn" data-tab="data">Data &amp; Analytics</button>
+    <button class="tab-btn" data-tab="tech">Technology</button>
+    <button class="tab-btn" data-tab="all">View All (17)</button>
+  </div>
+
+  <div class="tab-panel active" id="tab-ai-ml">
+    <div class="cert-grid">
+      <div class="cert-card"><div class="cert-dot"></div><div><div class="cert-name">AI and Business Strategy</div><div class="cert-issuer">NASBA (National Assoc. of State Boards of Accountancy)</div><div class="cert-date">Issued May 2024</div></div></div>
+      <div class="cert-card"><div class="cert-dot"></div><div><div class="cert-name">Launching into Machine Learning</div><div class="cert-issuer">Google Cloud Training · ID: TTAJ6CM9MVNM</div><div class="cert-date">Issued Jul 2023</div></div></div>
+      <div class="cert-card"><div class="cert-dot"></div><div><div class="cert-name">Production Machine Learning Systems</div><div class="cert-issuer">Google Cloud Training · ID: E8BUNEYK47K3</div><div class="cert-date">Issued Jul 2023</div></div></div>
+      <div class="cert-card"><div class="cert-dot"></div><div><div class="cert-name">Machine Learning in the Enterprise</div><div class="cert-issuer">Google Cloud Training · ID: 6AZD3SJRF7BZ</div><div class="cert-date">Issued Jul 2023</div></div></div>
+      <div class="cert-card"><div class="cert-dot"></div><div><div class="cert-name">Feature Engineering</div><div class="cert-issuer">Google Cloud Training · ID: A5NXPLYX3SE6</div><div class="cert-date">Issued Jul 2023</div></div></div>
+      <div class="cert-card"><div class="cert-dot"></div><div><div class="cert-name">TensorFlow on Google Cloud</div><div class="cert-issuer">Google Cloud Training · ID: PFHL7VKV4NNV</div><div class="cert-date">Issued Jul 2023</div></div></div>
+      <div class="cert-card"><div class="cert-dot"></div><div><div class="cert-name">MLOps: Getting Started</div><div class="cert-issuer">Google Cloud Training · ID: 8N7HQFBFWV3J</div><div class="cert-date">Issued Jul 2023</div></div></div>
+      <div class="cert-card"><div class="cert-dot"></div><div><div class="cert-name">How Google Does Machine Learning</div><div class="cert-issuer">Google Cloud Training · ID: WER3DFVC4GQB</div><div class="cert-date">Issued Jul 2023</div></div></div>
+      <div class="cert-card"><div class="cert-dot"></div><div><div class="cert-name">BigData &amp; ML Fundamentals</div><div class="cert-issuer">Google Cloud Training · ID: QR383575KZEN</div><div class="cert-date">Issued Jul 2023</div></div></div>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="tab-data">
+    <div class="cert-grid">
+      <div class="cert-card"><div class="cert-dot"></div><div><div class="cert-name">SQL: A Practical Introduction for Querying Databases</div><div class="cert-issuer">IBM iX · ID: 4AZQDVMXN6NJ</div><div class="cert-date">Issued Jun 2023</div></div></div>
+      <div class="cert-card"><div class="cert-dot"></div><div><div class="cert-name">Python for Data Science and AI</div><div class="cert-issuer">IBM iX · ID: 36NSC2CEDNCY</div><div class="cert-date">Issued Jun 2023</div></div></div>
+      <div class="cert-card"><div class="cert-dot"></div><div><div class="cert-name">Data Analytics: 1 Foundations</div><div class="cert-issuer">LinkedIn · ID: ATDs14r7YDIQs0W8wTp8-oyZA983</div><div class="cert-date">Issued May 2023 · Skills: ETL, Dashboard Building +7</div></div></div>
+      <div class="cert-card"><div class="cert-dot"></div><div><div class="cert-name">Certified Tester Foundation Level (CTFL)</div><div class="cert-issuer">Indian Testing Board · ID: 00100218</div><div class="cert-date">Issued Nov 2019</div></div></div>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="tab-tech">
+    <div class="cert-grid">
+      <div class="cert-card"><div class="cert-dot"></div><div><div class="cert-name">Certified in C &amp; C++</div><div class="cert-issuer">Scholar in Absolute Information – SAICT · ID: MUM/SAICT/1425-B</div><div class="cert-date">Issued Feb 2018</div></div></div>
+      <div class="cert-card"><div class="cert-dot"></div><div><div class="cert-name">Certified in PC Operation (CPO)</div><div class="cert-issuer">All India Council for Professional Training &amp; Research · ID: CPO17113/0410-135131</div><div class="cert-date">Issued Jul 2010</div></div></div>
+      <div class="cert-card"><div class="cert-dot"></div><div><div class="cert-name">Proficiency in Computerized Accounting (Tally 9.0)</div><div class="cert-issuer">All India Council for Professional Training &amp; Research · ID: PCA1711/0111-153384</div><div class="cert-date">Issued Apr 2011</div></div></div>
+      <div class="cert-card"><div class="cert-dot"></div><div><div class="cert-name">Certified in Desktop Publishing</div><div class="cert-issuer">All India Council for Professional Training &amp; Research · ID: CDP17113/0411-162500</div><div class="cert-date">Issued Jul 2011</div></div></div>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="tab-all">
+    <div class="cert-grid">
+      <div class="cert-card"><div class="cert-dot"></div><div><div class="cert-name">AI and Business Strategy</div><div class="cert-issuer">NASBA · May 2024</div></div></div>
+      <div class="cert-card"><div class="cert-dot"></div><div><div class="cert-name">Launching into Machine Learning</div><div class="cert-issuer">Google Cloud · Jul 2023</div></div></div>
+      <div class="cert-card"><div class="cert-dot"></div><div><div class="cert-name">Production ML Systems</div><div class="cert-issuer">Google Cloud · Jul 2023</div></div></div>
+      <div class="cert-card"><div class="cert-dot"></div><div><div class="cert-name">ML in the Enterprise</div><div class="cert-issuer">Google Cloud · Jul 2023</div></div></div>
+      <div class="cert-card"><div class="cert-dot"></div><div><div class="cert-name">Feature Engineering</div><div class="cert-issuer">Google Cloud · Jul 2023</div></div></div>
+      <div class="cert-card"><div class="cert-dot"></div><div><div class="cert-name">TensorFlow on Google Cloud</div><div class="cert-issuer">Google Cloud · Jul 2023</div></div></div>
+      <div class="cert-card"><div class="cert-dot"></div><div><div class="cert-name">MLOps: Getting Started</div><div class="cert-issuer">Google Cloud · Jul 2023</div></div></div>
+      <div class="cert-card"><div class="cert-dot"></div><div><div class="cert-name">How Google Does Machine Learning</div><div class="cert-issuer">Google Cloud · Jul 2023</div></div></div>
+      <div class="cert-card"><div class="cert-dot"></div><div><div class="cert-name">BigData &amp; ML Fundamentals</div><div class="cert-issuer">Google Cloud · Jul 2023</div></div></div>
+      <div class="cert-card"><div class="cert-dot"></div><div><div class="cert-name">SQL: Practical Intro for Querying DBs</div><div class="cert-issuer">IBM iX · Jun 2023</div></div></div>
+      <div class="cert-card"><div class="cert-dot"></div><div><div class="cert-name">Python for Data Science and AI</div><div class="cert-issuer">IBM iX · Jun 2023</div></div></div>
+      <div class="cert-card"><div class="cert-dot"></div><div><div class="cert-name">Data Analytics: 1 Foundations</div><div class="cert-issuer">LinkedIn · May 2023</div></div></div>
+      <div class="cert-card"><div class="cert-dot"></div><div><div class="cert-name">Certified Tester Foundation Level</div><div class="cert-issuer">Indian Testing Board · Nov 2019</div></div></div>
+      <div class="cert-card"><div class="cert-dot"></div><div><div class="cert-name">Certified in C &amp; C++</div><div class="cert-issuer">SAICT · Feb 2018</div></div></div>
+      <div class="cert-card"><div class="cert-dot"></div><div><div class="cert-name">Certified in PC Operation</div><div class="cert-issuer">AICPTRPL · Jul 2010</div></div></div>
+      <div class="cert-card"><div class="cert-dot"></div><div><div class="cert-name">Proficiency in Tally 9.0</div><div class="cert-issuer">AICPTRPL · Apr 2011</div></div></div>
+      <div class="cert-card"><div class="cert-dot"></div><div><div class="cert-name">Certified in Desktop Publishing</div><div class="cert-issuer">AICPTRPL · Jul 2011</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- HONORS -->
+<section class="sec" id="honors">
+  <div class="sec-head reveal"><span class="sec-label">07 — Honors &amp; Awards</span><div class="sec-line"></div></div>
+  <div class="honors-grid">
+    <div class="honor-card reveal">
+      <div class="honor-title">Beta Gamma Sigma</div>
+      <div class="honor-org">International Business Honor Society · AACSB · Apr 2024 · LTU</div>
+      <div class="honor-desc">Recognized for academic excellence in business studies by an international honor society for AACSB-accredited schools worldwide.</div>
+    </div>
+    <div class="honor-card reveal">
+      <div class="honor-title">1st Place — Street Play Competition</div>
+      <div class="honor-org">DLLE (Mumbai University) UDAAN FEST · Jan 2020</div>
+      <div class="honor-desc">Achieved first place in the Street Play Competition organized by the Department of Lifelong Learning &amp; Extension at Mumbai University.</div>
+    </div>
+    <div class="honor-card reveal">
+      <div class="honor-title">1st Place — Street Play Competition</div>
+      <div class="honor-org">DLLE (Mumbai University) UDAAN FEST · Jan 2019</div>
+      <div class="honor-desc">Received top recognition for outstanding performance in the DLLE street play event, demonstrating leadership and creative collaboration.</div>
+    </div>
+  </div>
+</section>
+
+<!-- VOLUNTEERING -->
+<section class="sec" id="volunteering">
+  <div class="sec-head reveal"><span class="sec-label">08 — Volunteering</span><div class="sec-line"></div></div>
+  <div class="vol-list">
+    <div class="vol-item reveal">
+      <div>
+        <div class="vol-role">Student Manager</div>
+        <div class="vol-org">DLLE – Mumbai University</div>
+        <div class="vol-period">Aug 2018 – Aug 2021 · 3 yrs 1 mo</div>
+      </div>
+      <div class="vol-desc">Oversaw volunteer programs at the Department of Lifelong Learning and Extension, fostering social responsibility and collaborating with stakeholders to create impactful community initiatives. Inspired fellow students to become active agents of positive change while developing strong organizational and interpersonal skills.</div>
+    </div>
+    <div class="vol-item reveal">
+      <div>
+        <div class="vol-role">Volunteer — Android Committee</div>
+        <div class="vol-org">Thakur Institute of Management Studies (TIMSCDR)</div>
+        <div class="vol-period">Jan 2019 – Aug 2021 · 2 yrs 8 mos</div>
+      </div>
+      <div class="vol-desc">Developed and maintained Android applications from design through deployment. Collaborated with a student team to brainstorm, plan, and implement app features, gaining hands-on experience in mobile development and agile teamwork.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section class="sec" id="publications" style="background:var(--cream);">
+  <div class="sec-head reveal"><span class="sec-label">09 — Publications</span><div class="sec-line"></div></div>
+  <div class="pub-list">
+    <div class="pub-card reveal">
+      <div class="pub-title">Medical Waste Management and Control</div>
+      <div class="pub-venue">International Conference on Advances in Information Technology and Management (ICAIM-2019) · Feb 16, 2019</div>
+      <div class="pub-isbn">ISBN: 978-0-9972694</div>
+    </div>
+    <div class="pub-card reveal">
+      <div class="pub-title">Use of Smart Technology in Sustainable Agriculture</div>
+      <div class="pub-venue">International Conference on Advances in Information Technology and Management (ICAIM-2019) · Feb 16, 2020</div>
+      <div class="pub-isbn">ISBN: 978-81-949693</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec" id="contact">
+  <div class="sec-head reveal"><span class="sec-label">10 — Contact</span><div class="sec-line-light"></div></div>
+  <div class="contact-grid">
+    <div class="reveal">
+      <h2 class="sec-title" style="color:#fff;margin-bottom:1.1rem;">Let's Connect</h2>
+      <p class="contact-text">Open to full-time roles in data analytics, data science, business intelligence, and data engineering. Also available for consulting, research collaborations, and freelance analytics projects.</p>
+      <div class="contact-links">
+        <a href="https://linkedin.com/in/ritu-yadav" target="_blank">linkedin.com/in/ritu-yadav</a>
+        <a href="mailto:your-email@example.com">your-email@example.com</a>
+        <a href="#">Farmington, Michigan, United States</a>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="form-row2">
+        <div class="fg"><label>Name</label><input type="text" placeholder="Your name"/></div>
+        <div class="fg"><label>Email</label><input type="email" placeholder="your@email.com"/></div>
+      </div>
+      <div class="fg"><label>Subject</label><input type="text" placeholder="Role, collaboration, project..."/></div>
+      <div class="fg"><label>Message</label><textarea rows="5" placeholder="Tell me about the opportunity..."></textarea></div>
+      <button class="btn-gold">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="f-logo">Ritu Yadav</span>
+  <span class="f-copy">© 2025 · Farmington, Michigan</span>
+</footer>
+
+<script>
+// Hamburger
+document.getElementById('hamburger').addEventListener('click',()=>{
+  document.getElementById('navLinks').classList.toggle('open');
+});
+
+// Tabs - fully working
+document.getElementById('certTabBar').addEventListener('click', e => {
+  const btn = e.target.closest('.tab-btn');
+  if (!btn) return;
+  const tab = btn.dataset.tab;
+  document.querySelectorAll('#certTabBar .tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-' + tab).classList.add('active');
+});
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((entry,i) => {
+    if(entry.isIntersecting){
+      setTimeout(()=>entry.target.classList.add('visible'), i*55);
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
